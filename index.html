@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>مدرسه هوشمند | سامانه آموزشی</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--white:#fff;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700}button.secondary{background:#e8eefc;color:var(--navy)}button.danger{background:var(--red)}button.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}.hidden{display:none!important}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:21px;margin:0}header small{opacity:.8}.wrap{max-width:1180px;margin:25px auto;padding:0 16px}.login{max-width:460px;margin:45px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 12px 35px #0f172a12}.login h2{margin-top:0}.field{display:grid;gap:7px;margin:14px 0}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white}.hint{font-size:12px;color:var(--muted);line-height:1.9}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.side,.panel,.card{background:white;border:1px solid var(--line);border-radius:16px}.side{padding:14px;height:max-content}.side button{width:100%;text-align:right;margin:4px 0;background:transparent;color:var(--ink)}.side button.active,.side button:hover{background:var(--sky);color:var(--blue)}.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.welcome h2{margin:0 0 7px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:18px}.stat{font-size:28px;font-weight:800;color:var(--blue);margin-top:8px}.section{display:none}.section.active{display:block}.section h3{margin-top:0}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}.table th{color:var(--muted);background:#f8fafc}.tablebox{overflow:auto;background:white;border:1px solid var(--line);border-radius:14px}.tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:20px;padding:4px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.classroom{background:#0f172a;border-radius:16px;padding:14px;color:white}.classroom-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.video-area{display:grid;grid-template-columns:1fr 280px;gap:12px}.video-main{background:#111827;border-radius:12px;min-height:290px;display:grid;place-items:center;overflow:hidden;position:relative}.video-main iframe{width:100%;height:430px;border:0}.video-main video{width:100%;height:100%;object-fit:cover}.video-placeholder{text-align:center;color:#cbd5e1;padding:20px}.chat{background:white;color:var(--ink);border-radius:12px;display:flex;flex-direction:column;min-height:290px;max-height:430px}.chat h4{padding:12px;margin:0;border-bottom:1px solid var(--line)}.messages{padding:12px;overflow:auto;flex:1}.msg{background:var(--sky);padding:9px 11px;border-radius:10px;margin:7px 0;font-size:13px}.chatform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.chatform input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px}.chatform button{padding:9px}.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px;font-size:13px;line-height:1.8;margin:12px 0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:5px}.side button{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr 1fr}.video-area{grid-template-columns:1fr}.video-main{min-height:220px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{margin:16px auto}header h1{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><h1>🎓 مدرسه هوشمند</h1><small>سامانه مدیریت آموزش و کلاس مجازی</small></div><div id="headerUser" class="hidden"><span id="userLabel"></span>　<button class="secondary" onclick="logout()">خروج</button></div></header>
+<div id="loginView" class="wrap">
+ <div class="login">
+  <h2>ورود به سامانه</h2><p class="muted">برای مشاهده پنل، نقش خود را انتخاب کنید.</p>
+  <div class="field"><label>نام نمایشی</label><input id="loginName" placeholder="مثلاً علی رضایی" value="کاربر آزمایشی"></div>
+  <div class="field"><label>نقش کاربری</label><select id="loginRole"><option value="student">دانش‌آموز</option><option value="teacher">معلم</option><option value="admin">مدیر</option></select></div>
+  <button style="width:100%" onclick="login()">ورود به پنل</button>
+  <p class="hint">این نسخه نمایشی است؛ ورود آزمایشی رمز عبور واقعی ندارد و اطلاعات در همین مرورگر نگهداری می‌شود.</p>
+ </div>
+</div>
+<div id="appView" class="wrap hidden">
+ <div class="layout">
+  <aside class="side" id="nav"></aside>
+  <main class="main">
+   <div class="welcome"><div><h2 id="pageTitle">داشبورد</h2><span class="muted" id="welcomeText"></span></div><span class="tag">سامانه فعال</span></div>
+   <section id="dashboard" class="section active">
+    <div class="grid">
+     <div class="card"><span class="muted">کلاس‌های من</span><div class="stat" id="statClasses">۴</div><small class="muted">کلاس‌های ثبت‌شده</small></div>
+     <div class="card"><span class="muted">تکالیف</span><div class="stat" id="statTasks">۳</div><small class="muted">تکالیف و فعالیت‌ها</small></div>
+     <div class="card"><span class="muted">پیام‌ها</span><div class="stat">۲</div><small class="muted">پیام‌های جدید</small></div>
+    </div>
+    <div class="card" style="margin-top:15px"><h3>به مدرسه هوشمند خوش آمدید</h3><p class="muted">از منوی کناری برای دیدن کلاس‌ها، تکالیف، کاربران و کلاس مجازی استفاده کنید.</p><button onclick="showSection('classroom')">ورود به کلاس مجازی</button></div>
+   </section>
+   <section id="classes" class="section"><div class="card"><h3>کلاس‌های آموزشی</h3><div class="tablebox"><table class="table"><thead><tr><th>نام کلاس</th><th>معلم</th><th>زمان</th><th>وضعیت</th></tr></thead><tbody><tr><td>ریاضی</td><td>خانم احمدی</td><td>شنبه - ۹:۰۰</td><td><span class="tag">فعال</span></td></tr><tr><td>علوم</td><td>آقای کریمی</td><td>یکشنبه - ۱۰:۰۰</td><td><span class="tag">فعال</span></td></tr><tr><td>فارسی</td><td>خانم محمدی</td><td>دوشنبه - ۱۱:۰۰</td><td><span class="tag">فعال</span></td></tr></tbody></table></div></div></section>
+   <section id="tasks" class="section"><div class="card"><h3>تکالیف و فعالیت‌ها</h3><div class="field"><label>عنوان تکلیف (نمایشی)</label><input id="taskInput" placeholder="عنوان تکلیف جدید"></div><button onclick="addTask()">افزودن تکلیف</button><ul id="taskList"><li>حل تمرین صفحه ۲۵ ریاضی</li><li>خلاصه درس علوم</li><li>روخوانی درس فارسی</li></ul></div></section>
+   <section id="users" class="section"><div class="card"><h3>مدیریت کاربران</h3><p class="muted">نمونه فهرست کاربران برای پنل مدیر</p><div class="tablebox"><table class="table"><thead><tr><th>نام</th><th>نقش</th><th>وضعیت</th></tr></thead><tbody><tr><td>علی رضایی</td><td>دانش‌آموز</td><td>فعال</td></tr><tr><td>مریم احمدی</td><td>معلم</td><td>فعال</td></tr><tr><td>مدیر مدرسه</td><td>مدیر</td><td>فعال</td></tr></tbody></table></div></div></section>
+   <section id="reports" class="section"><div class="card"><h3>گزارش‌ها و نمرات</h3><div class="tablebox"><table class="table"><thead><tr><th>درس</th><th>نمره نمونه</th><th>وضعیت</th></tr></thead><tbody><tr><td>ریاضی</td><td>۱۸</td><td>ثبت‌شده</td></tr><tr><td>علوم</td><td>۲۰</td><td>ثبت‌شده</td></tr><tr><td>فارسی</td><td>۱۷</td><td>ثبت‌شده</td></tr></tbody></table></div></div></section>
+   <section id="classroom" class="section">
+    <div class="classroom">
+     <div class="classroom-top"><div><b>کلاس مجازی</b><div style="font-size:12px;color:#cbd5e1;margin-top:5px">اتاق گفت‌وگوی زنده</div></div><div class="actions"><button class="secondary" onclick="startMeeting()">شروع / ورود به جلسه</button><button class="danger" onclick="stopMeeting()">خروج از جلسه</button></div></div>
+     <div class="video-area">
+      <div class="video-main" id="videoArea"><div class="video-placeholder">📹<h3>تصویر کلاس در این قسمت نمایش داده می‌شود</h3><p>برای شروع، روی «شروع / ورود به جلسه» بزنید.</p></div></div>
+      <div class="chat"><h4>💬 گفت‌وگوی کلاس</h4><div class="messages" id="messages"><div class="msg"><b>سامانه:</b> به کلاس خوش آمدید.</div></div><form class="chatform" onsubmit="sendMessage(event)"><input id="chatInput" placeholder="پیام خود را بنویسید..." autocomplete="off"><button>ارسال</button></form></div>
+     </div>
+    </div>
+    <div class="note"><b>نکته مهم:</b> برای تصویر، صدا و گفت‌وگوی زنده چندنفره از سرویس Jitsi استفاده می‌شود و اینترنت لازم است. دوربین و میکروفون فقط پس از اجازه شما فعال می‌شوند. اجرای این قابلیت معمولاً به HTTPS یا localhost نیاز دارد.</div>
+   </section>
+  </main>
+ </div>
+</div>
+<div class="footer">مدرسه هوشمند · نسخه نمایشی تک‌فایلی</div>
+<script>
+let currentUser=null, meetingApi=null;
+const menus={
+ student:[['dashboard','داشبورد'],['classes','کلاس‌های من'],['tasks','تکالیف'],['reports','نمرات و گزارش‌ها'],['classroom','کلاس مجازی']],
+ teacher:[['dashboard','داشبورد'],['classes','کلاس‌ها'],['tasks','مدیریت تکالیف'],['reports','ثبت و مشاهده نمرات'],['classroom','کلاس مجازی']],
+ admin:[['dashboard','داشبورد'],['users','مدیریت کاربران'],['classes','مدیریت کلاس‌ها'],['reports','گزارش‌های مدرسه'],['classroom','کلاس مجازی']]
+};
+const roleNames={student:'دانش‌آموز',teacher:'معلم',admin:'مدیر'};
+function login(){
+ const name=document.getElementById('loginName').value.trim()||'کاربر'; const role=document.getElementById('loginRole').value;
+ currentUser={name,role}; document.getElementById('loginView').classList.add('hidden');document.getElementById('appView').classList.remove('hidden');document.getElementById('headerUser').classList.remove('hidden');
+ document.getElementById('userLabel').textContent=name+' | '+roleNames[role];document.getElementById('welcomeText').textContent='سلام '+name+' عزیز؛ به پنل '+roleNames[role]+' خوش آمدید.';
+ const nav=document.getElementById('nav');nav.innerHTML='';menus[role].forEach(([id,label],i)=>{const b=document.createElement('button');b.textContent=(i===0?'⌂　':'▸　')+label;b.className=i===0?'active':'';b.onclick=()=>showSection(id);nav.appendChild(b)});showSection('dashboard');
+}
+function logout(){stopMeeting();currentUser=null;document.getElementById('appView').classList.add('hidden');document.getElementById('headerUser').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden')}
+function showSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.textContent.includes(({dashboard:'داشبورد',classes:currentUser.role==='student'?'کلاس‌های من':'کلاس',tasks:'تکالیف',reports:currentUser.role==='student'?'نمرات':'گزارش',users:'مدیریت کاربران',classroom:'کلاس مجازی'})[id]||'§')));document.getElementById('pageTitle').textContent=({dashboard:'داشبورد',classes:'کلاس‌ها',tasks:'تکالیف',users:'مدیریت کاربران',reports:'نمرات و گزارش‌ها',classroom:'کلاس مجازی'})[id]||'داشبورد'}
+function addTask(){const v=document.getElementById('taskInput').value.trim();if(!v)return;const li=document.createElement('li');li.textContent=v;document.getElementById('taskList').appendChild(li);document.getElementById('taskInput').value=''}
+function sendMessage(e){e.preventDefault();const input=document.getElementById('chatInput');const value=input.value.trim();if(!value)return;const div=document.createElement('div');div.className='msg';const b=document.createElement('b');b.textContent=(currentUser?.name||'کاربر')+': ';div.append(b,document.createTextNode(value));document.getElementById('messages').appendChild(div);input.value='';document.getElementById('messages').scrollTop=999999}
+function startMeeting(){
+ const area=document.getElementById('videoArea');
+ if(!navigator.onLine){area.innerHTML='<div class="video-placeholder">برای ورود به کلاس زنده اتصال اینترنت لازم است.</div>';return}
+ area.innerHTML='<div class="video-placeholder">در حال بارگذاری کلاس زنده…</div>';
+ const room='MadresehHooshmand'+location.hostname.replace(/[^a-z0-9]/gi,'')+'Class';
+ if(window.JitsiMeetExternalAPI){mountJitsi(room);return}
+ const script=document.createElement('script');script.src='https://meet.jit.si/external_api.js';script.onload=()=>mountJitsi(room);script.onerror=()=>area.innerHTML='<div class="video-placeholder">بارگذاری سرویس کلاس ناموفق بود. اتصال اینترنت را بررسی کنید.</div>';document.head.appendChild(script);
+}
+function mountJitsi(room){
+ const area=document.getElementById('videoArea');area.innerHTML='';
+ const frame=document.createElement('div');frame.id='jitsiFrame';frame.style.width='100%';frame.style.height='430px';area.appendChild(frame);
+ meetingApi=new JitsiMeetExternalAPI('meet.jit.si',{roomName:room,parentNode:frame,width:'100%',height:430,userInfo:{displayName:currentUser?.name||'کاربر مدرسه'},configOverwrite:{prejoinPageEnabled:true},interfaceConfigOverwrite:{LANGUAGE:'fa'}});
+}
+function stopMeeting(){if(meetingApi){meetingApi.dispose();meetingApi=null}const area=document.getElementById('videoArea');if(area)area.innerHTML='<div class="video-placeholder">📹<h3>از جلسه خارج شدید</h3><p>برای ورود دوباره، دکمه شروع جلسه را بزنید.</p></div>'}
+</script>
+</body></html>
